@@ -1,1 +1,360 @@
 
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pure Touch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #2a2236;
+    --muted: #6f6683;
+    --line: #e6def3;
+    --accent: #6f4fb8;
+    --tint: #f1ebfa;
+    --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17131f; --surface: #211b2d; --ink: #f1ecfa; --muted: #a99dc2;
+      --line: #3a3050; --accent: #b79cf0; --tint: #2b2340;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17131f; --surface: #211b2d; --ink: #f1ecfa; --muted: #a99dc2;
+    --line: #3a3050; --accent: #b79cf0; --tint: #2b2340;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+  .wrap {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .masthead { padding-block: 56px 36px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1; letter-spacing: -.02em;
+    margin: 0 0 18px; text-wrap: balance;
+  }
+  .lede { max-width: 52ch; color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+  nav.chips {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  nav.chips .wrap { display: flex; gap: 8px; padding-block: 12px; overflow-x: auto; }
+  nav.chips a {
+    flex: none; text-decoration: none; color: var(--ink);
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); font-weight: 500; font-size: 15px;
+  }
+  nav.chips a:hover { border-color: var(--accent); color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  section.service {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px;
+    padding-block: 52px; border-bottom: 1px solid var(--line);
+  }
+  .service h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.1; margin: 0 0 10px; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .service .about { color: var(--muted); margin: 0; max-width: 34ch; }
+  ul.prices { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  ul.prices li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 15px 0; border-bottom: 1px dashed var(--line);
+  }
+  ul.prices li:first-child { padding-top: 0; }
+  ul.prices li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .name { font-weight: 500; min-width: 0; }
+  .price {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  .book { padding-block: 52px 24px; }
+  .book h3 {
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 10px; font-weight: 600;
+  }
+  .book p { margin: 0; max-width: 52ch; }
+  .book .phone { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .book .wa {
+    display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 999px;
+    background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none;
+  }
+  .book .wa:hover { filter: brightness(1.1); }
+  .book .wa { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .book .wa.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  form#bookingForm { margin-top: 22px; max-width: 640px; display: grid; gap: 16px; }
+  form fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px 10px; margin: 0; min-width: 0; background: var(--surface); }
+  form legend { padding: 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); cursor: pointer; }
+  .opt:last-child { border-bottom: 0; }
+  .opt input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+  .opt .n { flex: 1; min-width: 0; }
+  .opt .p { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 600; font-size: 15px; }
+  .field input, .field textarea {
+    font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; min-width: 0;
+  }
+  .field input:focus-visible, .field textarea:focus-visible, .opt input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .totalbar { display: flex; justify-content: space-between; align-items: baseline; background: var(--tint); border-radius: 14px; padding: 14px 18px; font-weight: 600; }
+  .totalbar strong { font-family: var(--font-display); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  .err { color: #c0392b; font-weight: 500; min-height: 1.2em; }
+  .done { margin-top: 22px; max-width: 640px; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--surface); }
+  .done p + p { margin-top: 8px; }
+  @media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
+  .note {
+    background: var(--tint); border-radius: 14px; padding: 16px 22px; margin: 28px 0 40px;
+    font-size: 15.5px;
+  }
+  footer { padding-block: 0 48px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    section.service { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 40px; }
+    .service .about { max-width: none; }
+    .masthead { padding-block: 40px 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Mobile beauty &amp; wellness services</p>
+    <h1>Pure Touch</h1>
+    <p class="lede">Pedicure, manicure, waxing and massage, brought to you. Here is our full price list.</p>
+  </div>
+</header>
+
+<nav class="chips" aria-label="Services">
+  <div class="wrap">
+    <a href="#pedicure-manicure">Pedicure &amp; manicure</a>
+    <a href="#waxing">Waxing</a>
+    <a href="#massage">Massage</a>
+    <a href="#book">Book</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="service" id="pedicure-manicure">
+    <div>
+      <h2>Pedicure &amp; Manicure</h2>
+      <p class="about">Hands and feet cared for, at home.</p>
+    </div>
+    <ul class="prices">
+      <li><span class="name">Basic Pedicure</span><span class="price">₦15,000</span></li>
+      <li><span class="name">Jelly Pedicure</span><span class="price">₦20,000</span></li>
+      <li><span class="name">Manicure</span><span class="price">₦10,000</span></li>
+    </ul>
+  </section>
+
+  <section class="service" id="waxing">
+    <div>
+      <h2>Waxing</h2>
+      <p class="about">Smooth skin, priced by area.</p>
+    </div>
+    <ul class="prices">
+      <li><span class="name">Underarm</span><span class="price">₦10,000</span></li>
+      <li><span class="name">Half Leg</span><span class="price">₦15,000</span></li>
+      <li><span class="name">Full Leg</span><span class="price">₦30,000</span></li>
+      <li><span class="name">Upper Lip</span><span class="price">₦5,000</span></li>
+      <li><span class="name">Chin</span><span class="price">₦5,000</span></li>
+      <li><span class="name">Half Arm</span><span class="price">₦10,000</span></li>
+      <li><span class="name">Full Arm</span><span class="price">₦20,000</span></li>
+      <li><span class="name">Chest</span><span class="price">₦10,000</span></li>
+      <li><span class="name">Stomach</span><span class="price">₦10,000</span></li>
+      <li><span class="name">Bikini Line</span><span class="price">₦15,000</span></li>
+      <li><span class="name">Brazilian</span><span class="price">₦25,000</span></li>
+      <li><span class="name">Manzilian</span><span class="price">₦35,000</span></li>
+      <li><span class="name">Full Body Wax</span><span class="price">₦60,000</span></li>
+    </ul>
+  </section>
+
+  <section class="service" id="massage">
+    <div>
+      <h2>Massage</h2>
+      <p class="about">Relax and unwind without leaving home.</p>
+    </div>
+    <ul class="prices">
+      <li><span class="name">Swedish Massage</span><span class="price">₦30,000</span></li>
+      <li><span class="name">Deep Tissue Massage</span><span class="price">₦40,000</span></li>
+      <li><span class="name">Aromatherapy Massage</span><span class="price">₦30,000</span></li>
+    </ul>
+  </section>
+
+  <div class="book" id="book">
+    <h3>Book a visit</h3>
+    <p>We come to you. Pick your services and a time, then send your booking to us on WhatsApp.</p>
+    <form id="bookingForm" novalidate>
+      <div id="picker">
+        <fieldset><legend>Pedicure &amp; Manicure</legend>
+        <label class="opt"><input type="checkbox" data-name="Basic Pedicure" data-price="15000"><span class="n">Basic Pedicure</span><span class="p">₦15,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Jelly Pedicure" data-price="20000"><span class="n">Jelly Pedicure</span><span class="p">₦20,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Manicure" data-price="10000"><span class="n">Manicure</span><span class="p">₦10,000</span></label>
+        </fieldset>
+        <fieldset><legend>Waxing</legend>
+        <label class="opt"><input type="checkbox" data-name="Underarm" data-price="10000"><span class="n">Underarm</span><span class="p">₦10,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Half Leg" data-price="15000"><span class="n">Half Leg</span><span class="p">₦15,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Full Leg" data-price="30000"><span class="n">Full Leg</span><span class="p">₦30,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Upper Lip" data-price="5000"><span class="n">Upper Lip</span><span class="p">₦5,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Chin" data-price="5000"><span class="n">Chin</span><span class="p">₦5,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Half Arm" data-price="10000"><span class="n">Half Arm</span><span class="p">₦10,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Full Arm" data-price="20000"><span class="n">Full Arm</span><span class="p">₦20,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Chest" data-price="10000"><span class="n">Chest</span><span class="p">₦10,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Stomach" data-price="10000"><span class="n">Stomach</span><span class="p">₦10,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Bikini Line" data-price="15000"><span class="n">Bikini Line</span><span class="p">₦15,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Brazilian" data-price="25000"><span class="n">Brazilian</span><span class="p">₦25,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Manzilian" data-price="35000"><span class="n">Manzilian</span><span class="p">₦35,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Full Body Wax" data-price="60000"><span class="n">Full Body Wax</span><span class="p">₦60,000</span></label>
+        </fieldset>
+        <fieldset><legend>Massage</legend>
+        <label class="opt"><input type="checkbox" data-name="Swedish Massage" data-price="30000"><span class="n">Swedish Massage</span><span class="p">₦30,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Deep Tissue Massage" data-price="40000"><span class="n">Deep Tissue Massage</span><span class="p">₦40,000</span></label>
+        <label class="opt"><input type="checkbox" data-name="Aromatherapy Massage" data-price="30000"><span class="n">Aromatherapy Massage</span><span class="p">₦30,000</span></label>
+        </fieldset>
+      </div>
+      <div class="totalbar"><span>Total</span><strong id="total">₦0</strong></div>
+      <div class="two">
+        <div class="field"><label for="fname">Your name</label><input id="fname" autocomplete="name"></div>
+        <div class="field"><label for="fphone">Phone number</label><input id="fphone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="fdate">Date</label><input id="fdate" type="date"></div>
+        <div class="field"><label for="ftime">Time</label><input id="ftime" type="time"></div>
+      </div>
+      <div class="field"><label for="faddr">Address for the visit</label><textarea id="faddr" rows="2" autocomplete="street-address"></textarea></div>
+      <div class="field"><label for="fnotes">Notes (optional)</label><textarea id="fnotes" rows="2"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <div><a class="wa" id="sendBtn" href="https://wa.me/2349122909160" target="_blank" rel="noopener">Send booking on WhatsApp</a></div>
+      <div id="fallback" hidden style="margin-top:6px">
+        <p style="font-size:15px">If WhatsApp opens without your message, copy it here and paste it into the chat:</p>
+        <textarea id="msgText" rows="7" readonly style="width:100%;margin-top:8px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink)"></textarea>
+        <p><button type="button" class="wa ghost" id="copyMsg">Copy message</button></p>
+      </div>
+    </form>
+    <div class="done" id="done">
+      <p><strong>Pay by bank transfer</strong></p>
+      <p style="margin-top:8px">Amount to pay: <strong id="payTotal">&#8358;0</strong></p>
+      <p style="margin-top:8px">Bank: <strong>UBA</strong></p>
+      <p>Account name: <strong>Nnanna Onyinyechi Candid</strong></p>
+      <p>Account number: <strong id="acctNo" style="font-family:var(--font-display);font-size:1.4rem;font-variant-numeric:tabular-nums">2118313935</strong></p>
+      <p><button type="button" class="wa" id="copyBtn">Copy account number</button></p>
+      <p style="margin-top:12px;font-size:15px">After paying, please send your proof of payment to us on WhatsApp to confirm your booking.</p>
+      <div id="payBox" hidden>
+        <p style="margin-top:16px">Or pay securely online:</p>
+        <p><a class="wa" id="payLink" href="#" target="_blank" rel="noopener">Pay now</a></p>
+      </div>
+    </div>
+    <p class="phone">WhatsApp: 0912 290 9160</p>
+  </div>
+
+  <script>
+    var PAY_LINK = "";
+    var WA = "2349122909160";
+    var NUM = "2118313935";
+    var naira = function (n) { return "\u20a6" + n.toLocaleString("en-NG"); };
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $("bookingForm"), picker = $("picker");
+
+    function selected() { return Array.prototype.slice.call(picker.querySelectorAll("input:checked")); }
+    function total() { return selected().reduce(function (s, c) { return s + Number(c.dataset.price); }, 0); }
+    function val(id) { return $(id).value.trim(); }
+
+    function build() {
+      var items = selected();
+      if (!items.length) return { error: "Please choose at least one service." };
+      if (!val("fname") || !val("fphone") || !val("fdate") || !val("ftime") || !val("faddr"))
+        return { error: "Please fill in your name, phone, date, time and address." };
+      var dt = new Date(val("fdate") + "T00:00:00").toLocaleDateString("en-NG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var lines = ["Hello Pure Touch, I would like to book a visit.", "",
+        "Name: " + val("fname"), "Phone: " + val("fphone"), "Date: " + dt, "Time: " + val("ftime"),
+        "Address: " + val("faddr"), "", "Services:"];
+      items.forEach(function (c) { lines.push("- " + c.dataset.name + " (" + naira(Number(c.dataset.price)) + ")"); });
+      lines.push("", "Total: " + naira(total()));
+      if (val("fnotes")) lines.push("", "Notes: " + val("fnotes"));
+      return { msg: lines.join("\n"), url: "https://api.whatsapp.com/send?phone=" + WA + "&text=" + encodeURIComponent(lines.join("\n")) };
+    }
+
+    function refresh() {
+      var t = naira(total());
+      $("total").textContent = t;
+      $("payTotal").textContent = t;
+      var r = build();
+      $("sendBtn").href = r.url || ("https://wa.me/" + WA);
+    }
+    form.addEventListener("input", refresh);
+    form.addEventListener("change", refresh);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+    $("sendBtn").addEventListener("click", function (e) {
+      refresh();
+      var r = build();
+      if (r.error) { e.preventDefault(); $("err").textContent = r.error; return; }
+      $("err").textContent = ""; $("msgText").value = r.msg; $("fallback").hidden = false;
+      $("done").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    var d = new Date(); var pad = function (x) { return String(x).padStart(2, "0"); };
+    $("fdate").min = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+
+    var copyBtn = $("copyBtn");
+    copyBtn.addEventListener("click", function () {
+      var ok = function () { copyBtn.textContent = "Copied!"; setTimeout(function () { copyBtn.textContent = "Copy account number"; }, 2000); };
+      var fallback = function () {
+        var t = document.createElement("textarea"); t.value = NUM; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); ok(); } catch (x) { copyBtn.textContent = "Press and hold the number to copy"; }
+        document.body.removeChild(t);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(NUM).then(ok, fallback); } else { fallback(); }
+    });
+
+    $("copyMsg").addEventListener("click", function () {
+      var b = $("copyMsg"), box = $("msgText");
+      var ok = function () { b.textContent = "Copied! Now paste it in WhatsApp"; setTimeout(function () { b.textContent = "Copy message"; }, 3000); };
+      var fb = function () { box.focus(); box.select(); try { document.execCommand("copy"); ok(); } catch (x) { b.textContent = "Press and hold the text to copy"; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(box.value).then(ok, fb); } else { fb(); }
+    });
+
+    if (PAY_LINK) { $("payLink").href = PAY_LINK; $("payBox").hidden = false; }
+    refresh();
+  </script>
+
+  <p class="note">All prices are in Nigerian naira (₦).</p>
+
+</main>
+
+<footer>
+  <div class="wrap">© Pure Touch. Mobile Beauty &amp; Wellness Services.</div>
+</footer>
+
+</body></html>
